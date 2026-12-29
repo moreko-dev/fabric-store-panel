@@ -1,0 +1,88 @@
+:root {
+  --root-color: #7c3aed;
+  --root-color-hover: #6d28d9;
+
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-muted: #f2f2f2;
+
+  --text-primary: #171717;
+  --text-secondary: #4d4d4d;
+  --text-muted: #666666;
+  --text-accent: #6d28d9;
+  --text-on-primary: #ffffff;
+
+  --toast-bg: var(--bg-surface);
+  --toast-text: var(--text-primary);
+  --toast-border: var(--border-default);
+  --toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --toast-success: #16a34a;
+  --toast-error: #dc2626;
+  --toast-loading: var(--root-color);
+  --toast-icon-contrast: #ffffff;
+
+  --border-subtle: #ebebeb;
+  --border-default: #e0e0e0;
+  --border-hover: #c7c7c7;
+  --border-input: #8f8f8f;
+  --border-focus: var(--root-color);
+  --border-error: #dc2626;
+
+  --btn-default-bg: #ffffff;
+  --btn-default-text: #171717;
+  --btn-default-border: #e0e0e0;
+  --btn-default-hover: #f2f2f2;
+  --btn-primary-bg: var(--root-color);
+  --btn-primary-text: var(--text-on-primary);
+  --btn-primary-border: var(--root-color);
+  --btn-primary-hover: var(--root-color-hover);
+  --btn-action-bg: #f3effe;
+  --btn-action-text: #6d28d9;
+  --btn-action-border: #ddd0fb;
+  --btn-action-hover: #e9e1fd;
+  --btn-danger-bg: #dc2626;
+  --btn-danger-text: #ffffff;
+  --btn-danger-border: #dc2626;
+  --btn-danger-hover: #b91c1c;
+  --btn-warning-bg: #fbbf24;
+  --btn-warning-text: #171717;
+  --btn-warning-border: #fbbf24;
+  --btn-warning-hover: #f59e0b;
+}
+
+[data-theme="dark"] {
+  --root-color: #7c3aed;
+  --root-color-hover: #6d28d9;
+
+  --bg-page: #0a0a0a;
+  --bg-surface: #141414;
+  --bg-muted: #1f1f1f;
+
+  --text-primary: #ededed;
+  --text-secondary: #b4b4b4;
+  --text-muted: #8f8f8f;
+  --text-accent: #a78bfa;
+  --text-on-primary: #ffffff;
+
+  --toast-border: var(--border-default);
+  --toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --toast-success: #22c55e;
+  --toast-error: #ef4444;
+  --toast-icon-contrast: #0a0a0a;
+
+  --border-subtle: #222222;
+  --border-default: #2a2a2a;
+  --border-hover: #404040;
+  --border-input: #6b6b6b;
+  --border-focus: #a78bfa;
+  --border-error: #ef4444;
+
+  --btn-default-bg: #141414;
+  --btn-default-text: #ededed;
+  --btn-default-border: #2a2a2a;
+  --btn-default-hover: #1f1f1f;
+  --btn-action-bg: #1d1630;
+  --btn-action-text: #c4b5fd;
+  --btn-action-border: #35265c;
+  --btn-action-hover: #271d42;
+}
