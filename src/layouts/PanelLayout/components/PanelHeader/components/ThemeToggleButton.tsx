@@ -1,6 +1,6 @@
 import { LuMoon, LuSun } from "react-icons/lu";
 import useTheme from "../../../../../app/providers/Theme/useTheme";
-import { CustomButton } from "../../../../../components/Buttons";
+import { CustomButton } from "../../../../../components/Button/Buttons";
 
 function ThemeToggleButton() {
   const { theme, toggle } = useTheme();

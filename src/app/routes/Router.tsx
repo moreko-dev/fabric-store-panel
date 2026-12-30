@@ -1,5 +1,8 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import PanelLayout from "../../layouts/PanelLayout/PanelLayout";
+import Auth from "../../pages/Auth";
+import Customers from "../../pages/Customers";
+import Dashboard from "../../pages/Dashboard";
 
 const routes: RouteObject[] = [
   {
@@ -8,9 +11,37 @@ const routes: RouteObject[] = [
     children: [
       {
         index: true,
-        element: <>element</>,
+        element: <Dashboard />,
+      },
+      {
+        path: "/customers",
+        element: <Customers />,
+      },
+      {
+        path: "/products",
+        element: <>محصولات</>,
+      },
+      {
+        path: "/sales",
+        element: <>فروش‌ها</>,
+      },
+      {
+        path: "/purchases",
+        element: <>خریدها</>,
+      },
+      {
+        path: "/reports",
+        element: <>گزارشات</>,
+      },
+      {
+        path: "/settings",
+        element: <>تنظیمات</>,
       },
     ],
+  },
+  {
+    path: "/auth",
+    element: <Auth />,
   },
   {
     path: "/*",

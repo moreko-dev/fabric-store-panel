@@ -1,5 +1,5 @@
 import { LuLogOut } from "react-icons/lu";
-import { CustomButton } from "../../../../../components/Buttons";
+import { CustomButton } from "../../../../../components/Button/Buttons";
 
 function LogoutButton() {
   return (
