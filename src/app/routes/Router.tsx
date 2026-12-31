@@ -1,13 +1,19 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import PanelLayout from "../../layouts/PanelLayout/PanelLayout";
 import Auth from "../../pages/Auth";
+import CustomerForm from "../../pages/CustomerForm";
 import Customers from "../../pages/Customers";
 import Dashboard from "../../pages/Dashboard";
+import RouteProtection from "./RouteProtection";
 
 const routes: RouteObject[] = [
   {
     path: "/",
-    element: <PanelLayout />,
+    element: (
+      <RouteProtection>
+        <PanelLayout />
+      </RouteProtection>
+    ),
     children: [
       {
         index: true,
@@ -15,7 +21,10 @@ const routes: RouteObject[] = [
       },
       {
         path: "/customers",
-        element: <Customers />,
+        children: [
+          { index: true, element: <Customers /> },
+          { path: "new", element: <CustomerForm /> },
+        ],
       },
       {
         path: "/products",
@@ -41,7 +50,11 @@ const routes: RouteObject[] = [
   },
   {
     path: "/auth",
-    element: <Auth />,
+    element: (
+      <RouteProtection auth>
+        <Auth />
+      </RouteProtection>
+    ),
   },
   {
     path: "/*",

@@ -23,8 +23,8 @@
 
   --border-subtle: #ebebeb;
   --border-default: #e0e0e0;
-  --border-hover: #c7c7c7;
-  --border-input: #8f8f8f;
+  --border-input: #c7c7c7;
+  --border-hover: #8f8f8f;
   --border-focus: var(--root-color);
   --border-error: #dc2626;
 
@@ -72,8 +72,8 @@
 
   --border-subtle: #222222;
   --border-default: #2a2a2a;
-  --border-hover: #404040;
-  --border-input: #6b6b6b;
+  --border-input: #404040;
+  --border-hover: #6b6b6b;
   --border-focus: #a78bfa;
   --border-error: #ef4444;
 

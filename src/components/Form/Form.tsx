@@ -1,26 +1,15 @@
-import { useState, type ComponentProps } from "react";
+import React, { useState } from "react";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 
-type SelectOptionType = {
-  label: string;
-  value: string;
-};
-
-type RadioOptionType = {
-  key: string;
-  label: string;
-  desc?: string;
-};
-
-interface FormWrapperProps {
+interface FormSectionWrapperProps {
   children: React.ReactNode;
-  direction?: "col" | "row";
-  fullWidth?: boolean;
+  direction?: "row" | "col";
 }
 
-interface FormErrorProps {
-  message: string;
-}
+type FormWrapperProps = { children: React.ReactNode } & Pick<
+  React.ComponentProps<"div">,
+  "className"
+>;
 
 interface FormLabelProps {
   labelKey: string;
@@ -28,66 +17,65 @@ interface FormLabelProps {
   isRequired: boolean;
 }
 
-interface FormElementProps {
-  fullWidth?: boolean;
-  isRequired?: boolean;
+interface FormErrorProps {
+  error: string;
+}
+
+interface FormSharedProps {
   labelKey: string;
   label?: string;
+  isRequired?: boolean;
   error?: string;
-  direction?: "col" | "row";
+  direction?: FormSectionWrapperProps["direction"];
 }
 
-type FormButtonProps = FormElementProps & { value?: string } & Omit<
-    ComponentProps<"button">,
-    "id" | "required" | "value"
-  >;
+type FormInputProps = FormSharedProps &
+  Omit<React.ComponentProps<"input">, "id">;
 
-type FormInputProps = FormElementProps & Omit<ComponentProps<"input">, "id">;
+type FormPasswordProps = Omit<FormInputProps, "type">;
 
-type FormCheckboxProps = FormElementProps &
-  Omit<ComponentProps<"input">, "id" | "type">;
+type FormTextAreaProps = FormSharedProps &
+  Omit<React.ComponentProps<"textarea">, "id">;
 
-type FormPasswordProps = FormInputProps;
-
-type FormRadioGroupProps = FormElementProps & {
-  name: string;
-  options: RadioOptionType[];
-  value: string | null;
-  onChange: (value: string) => void;
+type FormButtonProps = Omit<FormSharedProps, "direction"> & {
+  Button: React.ReactNode;
 };
 
-type FormTextareaProps = FormElementProps &
-  Omit<ComponentProps<"textarea">, "id">;
+type FormCustomInputProps = FormSharedProps & {
+  InputComponent: React.ReactNode;
+};
 
-type FormSelectProps = FormElementProps & {
-  options?: SelectOptionType[];
-} & Omit<ComponentProps<"select">, "id">;
+const DIR_CN = {
+  row: "flex-row items-center justify-between",
+  col: "flex-col",
+};
 
-const DIR_CN = { col: "flex-col", row: "flex-row items-center" };
+const INPUT_CN = (error?: string) => {
+  return [
+    "w-full outline-none py-1 px-2 rounded",
+    "bg-bg-muted text-text-primary border",
+    "transition-colors duration-200",
+    "placeholder:text-text-muted",
+    `${
+      error
+        ? "border-border-error"
+        : "border-border-input hover:border-border-hover focus:border-border-focus"
+    }`,
+  ].join(" ");
+};
 
-function FormWrapper({
+function FormSectionWrapper({
   children,
   direction = "col",
-  fullWidth = true,
-}: FormWrapperProps) {
-  return (
-    <div
-      className={`flex ${fullWidth ? "w-full" : ""} ${DIR_CN[direction]} gap-1`}
-    >
-      {children}
-    </div>
-  );
-}
-
-function FormError({ message }: FormErrorProps) {
-  return <p className="text-border-error text-xs">{message}</p>;
+}: FormSectionWrapperProps) {
+  return <div className={`flex ${DIR_CN[direction]} gap-1`}>{children}</div>;
 }
 
 function FormLabel({ labelKey, label, isRequired }: FormLabelProps) {
   return (
     <label
       htmlFor={labelKey}
-      className="select-none flex gap-1 text-text-secondary"
+      className="shrink-0 text-text-secondary flex gap-1"
     >
       {label}
       {isRequired && <span className="text-border-error">*</span>}
@@ -95,244 +83,143 @@ function FormLabel({ labelKey, label, isRequired }: FormLabelProps) {
   );
 }
 
+function FormError({ error }: FormErrorProps) {
+  return <span className="text-xs text-border-error">{error}</span>;
+}
+
+export function FormWrapper({ children, className }: FormWrapperProps) {
+  return <div className={`flex flex-col gap-4 ${className}`}>{children}</div>;
+}
+
+export function FormSBSWrapper({ children, className }: FormWrapperProps) {
+  return <div className={`flex gap-4 *:flex-1 ${className}`}>{children}</div>;
+}
+
 export function FormInput({
-  fullWidth,
-  isRequired = false,
   labelKey,
   label,
+  type = "text",
+  className,
+  isRequired = false,
   direction = "col",
   error,
   ...rest
 }: FormInputProps) {
-  const { className, ...moreProps } = rest;
   return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
+    <FormSectionWrapper direction={direction}>
       {label && (
         <FormLabel labelKey={labelKey} label={label} isRequired={isRequired} />
       )}
       <input
-        type="text"
+        type={type}
         id={labelKey}
-        className={`outline-none px-2 py-1 bg-bg-surface placeholder:text-text-muted border border-border-input rounded transition-colors duration-200 hover:border-text-secondary focus:border-border-focus ${className}`}
-        {...moreProps}
+        className={[INPUT_CN(error), className].join(" ")}
+        {...rest}
       />
-      {error && <FormError message={error} />}
-    </FormWrapper>
+      {error && <FormError error={error} />}
+    </FormSectionWrapper>
   );
 }
 
 export function FormPassword({
-  fullWidth,
-  isRequired = false,
   labelKey,
   label,
+  className,
+  isRequired = false,
   direction = "col",
   error,
   ...rest
 }: FormPasswordProps) {
-  const [show, setShow] = useState(false);
-  const { className, ...moreProps } = rest;
+  const [type, setType] = useState<"text" | "password">("text");
+
+  const toggle = () => {
+    setType((prev) => (prev === "text" ? "password" : "text"));
+  };
 
   return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
+    <FormSectionWrapper direction={direction}>
       {label && (
         <FormLabel labelKey={labelKey} label={label} isRequired={isRequired} />
       )}
-      <div className="flex gap-1">
+      <div className="relative">
         <input
-          type={show ? "text" : "password"}
           id={labelKey}
-          className={`flex-1 outline-none px-2 py-1 bg-bg-surface placeholder:text-text-muted border border-border-input rounded transition-colors duration-200 hover:border-text-secondary focus:border-border-focus ${className}`}
-          {...moreProps}
+          type={type}
+          className={[INPUT_CN(error), className].join(" ")}
+          {...rest}
         />
         <button
           type="button"
-          className="cursor-pointer outline-none p-2 bg-bg-surface border border-border-input rounded transition-colors duration-200 hover:border-border-focus"
-          onClick={() => setShow((prev) => !prev)}
+          onClick={toggle}
+          className="absolute top-1 left-1 h-[calc(100%-8px)] aspect-square rounded flex items-center justify-center transition-colors duration-200 text-root"
         >
-          {show ? <LuEyeOff /> : <LuEye />}
+          {type === "text" ? <LuEye /> : <LuEyeOff />}
         </button>
       </div>
-      {error && <FormError message={error} />}
-    </FormWrapper>
+      {error && <FormError error={error} />}
+    </FormSectionWrapper>
+  );
+}
+
+export function FormTextArea({
+  labelKey,
+  label,
+  className,
+  isRequired = false,
+  direction = "col",
+  error,
+  ...rest
+}: FormTextAreaProps) {
+  return (
+    <FormSectionWrapper direction={direction}>
+      {label && (
+        <FormLabel labelKey={labelKey} label={label} isRequired={isRequired} />
+      )}
+      <textarea
+        id={labelKey}
+        className={[INPUT_CN(error), className, "min-h-10 max-h-50"].join(" ")}
+        {...rest}
+      ></textarea>
+      {error && <FormError error={error} />}
+    </FormSectionWrapper>
   );
 }
 
 export function FormButton({
-  fullWidth,
-  isRequired = false,
   labelKey,
   label,
-  direction = "col",
+  isRequired = false,
   error,
-  value,
-  ...rest
+  Button,
 }: FormButtonProps) {
-  const { className, children, ...moreProps } = rest;
-
   return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
-      <div className="flex gap-2 items-center justify-between">
-        {label && (
-          <label htmlFor={labelKey} className="select-none flex gap-1">
-            {label}
-            {isRequired && <span className="text-red-500">*</span>}
-            {value && <span className="text-amber-500">({value})</span>}
-          </label>
-        )}
-        <button
-          type="button"
-          id={labelKey}
-          className={`outline-none cursor-pointer p-1 rounded bg-gray-200 dark:bg-gray-800 border border-gray-300 not-dark:shadow dark:border-gray-700 transition-colors duration-200 hover:bg-gray-300 hover:dark:bg-gray-700 disabled:brightness-50 disabled:cursor-not-allowed ${className}`}
-          {...moreProps}
-        >
-          {children}
-        </button>
+    <FormSectionWrapper direction="row">
+      {label && (
+        <FormLabel labelKey={labelKey} label={label} isRequired={isRequired} />
+      )}
+      {Button}
+      {error && <FormError error={error} />}
+    </FormSectionWrapper>
+  );
+}
+
+export function FormCustomInput({
+  labelKey,
+  label,
+  isRequired = false,
+  direction,
+  error,
+  InputComponent,
+}: FormCustomInputProps) {
+  return (
+    <FormSectionWrapper direction={direction}>
+      {label && (
+        <FormLabel labelKey={labelKey} label={label} isRequired={isRequired} />
+      )}
+      <div className="bg-bg-muted rounded overflow-x-hidden overflow-y-auto max-h-100 p-2">
+        {InputComponent}
       </div>
-      {error && <FormError message={error} />}
-    </FormWrapper>
-  );
-}
-
-export function FomrCheckbox({
-  fullWidth,
-  isRequired = false,
-  labelKey,
-  label,
-  direction = "col",
-  error,
-  ...rest
-}: FormCheckboxProps) {
-  const { className, ...moreProps } = rest;
-  return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
-      <input
-        type="checkbox"
-        id={labelKey}
-        className={`outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}
-        {...moreProps}
-      />
-      {label && (
-        <label htmlFor={labelKey} className="select-none flex gap-1">
-          {label}
-          {isRequired && <span className="text-red-500">*</span>}
-        </label>
-      )}
-      {error && <FormError message={error} />}
-    </FormWrapper>
-  );
-}
-
-export function FormRadioGroup({
-  fullWidth,
-  isRequired = false,
-  labelKey,
-  label,
-  direction = "col",
-  error,
-  name,
-  options,
-  value,
-  onChange,
-}: FormRadioGroupProps) {
-  return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
-      {label && (
-        <label htmlFor={labelKey} className="select-none flex gap-1">
-          {label}
-          {isRequired && <span className="text-red-500">*</span>}
-        </label>
-      )}
-      <div className="flex gap-2 flex-col">
-        {options.map((option) => (
-          <div
-            key={option.key}
-            className="flex gap-4 items-center accent-amber-500"
-          >
-            <input
-              type="radio"
-              id={option.key}
-              name={name}
-              className="outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500"
-              checked={option.key === value}
-              onChange={() => onChange(option.key)}
-            />
-            <label
-              htmlFor={option.key}
-              className="select-none flex gap-1 flex-col cursor-pointer"
-            >
-              <span>{option.label}</span>
-              {option.desc && (
-                <span className="text-sm text-gray-500">{option.desc}</span>
-              )}
-            </label>
-          </div>
-        ))}
-      </div>
-      {error && <FormError message={error} />}
-    </FormWrapper>
-  );
-}
-
-export function FormSelect({
-  fullWidth,
-  isRequired = false,
-  labelKey,
-  label,
-  direction = "col",
-  error,
-  options = [],
-  ...rest
-}: FormSelectProps) {
-  const { className, ...moreProps } = rest;
-  return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
-      {label && (
-        <label htmlFor={labelKey} className="select-none flex gap-1">
-          {label}
-          {isRequired && <span className="text-red-500">*</span>}
-        </label>
-      )}
-      <select
-        id={labelKey}
-        className={`outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}
-        {...moreProps}
-      >
-        {options.map(({ value, label }, index) => (
-          <option key={index} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
-      {error && <FormError message={error} />}
-    </FormWrapper>
-  );
-}
-
-export function FormTextarea({
-  fullWidth,
-  isRequired = false,
-  labelKey,
-  label,
-  direction = "col",
-  error,
-  ...rest
-}: FormTextareaProps) {
-  const { className, ...moreProps } = rest;
-  return (
-    <FormWrapper direction={direction} fullWidth={fullWidth}>
-      {label && (
-        <label htmlFor={labelKey} className="select-none flex gap-1">
-          {label}
-          {isRequired && <span className="text-red-500">*</span>}
-        </label>
-      )}
-      <textarea
-        id={labelKey}
-        className={`w-full min-h-10 max-h-50 resize-y outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}
-        {...moreProps}
-      />
-      {error && <FormError message={error} />}
-    </FormWrapper>
+      {error && <FormError error={error} />}
+    </FormSectionWrapper>
   );
 }
