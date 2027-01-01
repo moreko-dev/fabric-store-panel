@@ -39,10 +39,159 @@ export type Database = {
   };
   public: {
     Tables: {
-      [_ in never]: never;
+      customer_phones: {
+        Row: {
+          created_at: string;
+          customer_id: string;
+          id: string;
+          label: string;
+          phone: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          customer_id?: string;
+          id?: string;
+          label?: string;
+          phone?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          customer_id?: string;
+          id?: string;
+          label?: string;
+          phone?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "customer_phones_customer_id_fkey";
+            columns: ["customer_id"];
+            isOneToOne: false;
+            referencedRelation: "customers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "customer_phones_customer_id_fkey";
+            columns: ["customer_id"];
+            isOneToOne: false;
+            referencedRelation: "customers_with_full_name";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      customers: {
+        Row: {
+          address: string;
+          created_at: string;
+          deleted_at: string | null;
+          first_name: string;
+          id: string;
+          last_name: string;
+          national_code: string | null;
+          referred_by: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          first_name?: string;
+          id?: string;
+          last_name?: string;
+          national_code?: string | null;
+          referred_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          address?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          first_name?: string;
+          id?: string;
+          last_name?: string;
+          national_code?: string | null;
+          referred_by?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "customers_referred_by_fkey";
+            columns: ["referred_by"];
+            isOneToOne: false;
+            referencedRelation: "customers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "customers_referred_by_fkey";
+            columns: ["referred_by"];
+            isOneToOne: false;
+            referencedRelation: "customers_with_full_name";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
-      [_ in never]: never;
+      customers_with_full_name: {
+        Row: {
+          address: string;
+          created_at: string;
+          deleted_at: string | null;
+          first_name: string;
+          full_name: string | null;
+          id: string;
+          last_name: string;
+          national_code: string | null;
+          referred_by: string | null;
+          updated_at: string;
+        };
+
+        ComputedFields: never;
+        Insert: {
+          address: string;
+          created_at: string;
+          deleted_at: string | null;
+          first_name: string;
+          full_name: never;
+          id: string;
+          last_name: string;
+          national_code: string | null;
+          referred_by: string | null;
+          updated_at: string;
+        };
+        Update: {
+          address: string;
+          created_at: string;
+          deleted_at: string | null;
+          first_name: string;
+          full_name: never;
+          id: string;
+          last_name: string;
+          national_code: string | null;
+          referred_by: string | null;
+          updated_at: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "customers_referred_by_fkey";
+            columns: ["referred_by"];
+            isOneToOne: false;
+            referencedRelation: "customers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "customers_referred_by_fkey";
+            columns: ["referred_by"];
+            isOneToOne: false;
+            referencedRelation: "customers_with_full_name";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       [_ in never]: never;

@@ -9,6 +9,7 @@ import {
   FormWrapper,
 } from "../components/Form/Form";
 import PageHeader from "../components/PageHeader";
+import CustomerSelector from "../features/customers/components/CustomerSelector";
 
 function CustomerForm() {
   return (
@@ -53,7 +54,7 @@ function CustomerForm() {
             <FormCustomInput
               labelKey="referred_by"
               label="انتخاب معرف:"
-              InputComponent={<></>}
+              InputComponent={<CustomerSelector />}
             />
             <FormCustomInput
               labelKey="phones"
